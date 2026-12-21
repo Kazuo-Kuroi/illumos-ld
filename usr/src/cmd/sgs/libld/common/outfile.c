@@ -728,7 +728,8 @@ ld_create_outfile(Ofl_desc *ofl)
 	 * update the ELF header osabi fields. If this doesn't happen,
 	 * those fields remain 0, reflecting a generic System V ELF ABI.
 	 */
-	if (ofl->ofl_flags & FLG_OF_OSABI) {
+	if ((ofl->ofl_flags & FLG_OF_OSABI) &&
+	    !(ofl->ofl_flags1 & FLG_OF1_NOOSABI)) {
 		ofl->ofl_nehdr->e_ident[EI_OSABI] = ELFOSABI_SOLARIS;
 		ofl->ofl_nehdr->e_ident[EI_ABIVERSION] = EAV_SUNW_CURRENT;
 	}

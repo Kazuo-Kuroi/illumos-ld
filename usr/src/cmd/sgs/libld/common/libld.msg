@@ -216,6 +216,8 @@
 @ MSG_ARG_DETAIL_ZNDLO	"\t[-z nodlopen]\tmark object as non-dlopen()'able\n"
 @ MSG_ARG_DETAIL_ZNDU	"\t[-z nodump]\tmark object as non-dldump()'able\n"
 @ MSG_ARG_DETAIL_ZNLD	"\t[-z noldynsym]\tdo not add a .SUNW_ldynsym section\n"
+@ MSG_ARG_DETAIL_ZNOSABI	"\t[-z noosabi]\tdo not mark the output as \
+			 a Solaris object\n"
 @ MSG_ARG_DETAIL_ZNPA	"\t[-z nopartial]\texpand any partially initialized \
 			 symbols\n"
 @ MSG_ARG_DETAIL_ZNV	"\t[-z noversion]\tdo not record any version sections\n"
@@ -1472,6 +1474,7 @@
 @ MSG_ARG_RESCAN_END	"rescan-end"
 @ MSG_ARG_GUIDE		"guidance"
 @ MSG_ARG_NOLDYNSYM	"noldynsym"
+@ MSG_ARG_NOOSABI	"noosabi"
 @ MSG_ARG_RELAXRELOC	"relaxreloc"
 @ MSG_ARG_NORELAXRELOC	"norelaxreloc"
 @ MSG_ARG_NOSIGHANDLER	"nosighandler"

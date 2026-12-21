@@ -224,6 +224,7 @@ usage_mesg(Boolean detail)
 	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNDLO));
 	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNDU));
 	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNLD));
+	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNOSABI));
 	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNOW));
 	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNPA));
 	(void) fprintf(stderr, MSG_INTL(MSG_ARG_DETAIL_ZNV));
@@ -1464,6 +1465,9 @@ parseopt_pass1(Ofl_desc *ofl, int argc, char **argv, int *usage)
 			} else if (strcmp(optarg,
 			    MSG_ORIG(MSG_ARG_NOLDYNSYM)) == 0) {
 				ofl->ofl_flags |= FLG_OF_NOLDYNSYM;
+			} else if (strcmp(optarg,
+			    MSG_ORIG(MSG_ARG_NOOSABI)) == 0) {
+				ofl->ofl_flags1 |= FLG_OF1_NOOSABI;
 			} else if (strcmp(optarg,
 			    MSG_ORIG(MSG_ARG_GLOBAUDIT)) == 0) {
 				ofl->ofl_dtflags_1 |= DF_1_GLOBAUDIT;

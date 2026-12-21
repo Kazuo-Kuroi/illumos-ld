@@ -532,6 +532,7 @@ struct ofl_desc {
 #define	FLG_OF1_OVIDCAP	0x2000000000	/* override CA_SUNW_ID capability */
 #define	FLG_OF1_OVHWCAP3 0x4000000000	/* override CA_SUNW_HW_3 capabilities */
 #define	FLG_OF1_PIE	0x8000000000	/* position-independent executable */
+#define	FLG_OF1_NOOSABI	0x10000000000	/* -z noosabi: leave EI_OSABI 0 */
 
 /*
  * Is the output treated as an executable where only one is meaningful (its

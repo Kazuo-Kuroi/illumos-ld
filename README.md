@@ -37,6 +37,9 @@ the link-editor needs. The Belka changes since are:
 9. `libld: mark .eh_frame_hdr with PT_SUNW_EH_FRAME`
 10. `libld: add position-independent executables (-z type=pie)`
 11. `ar: create archive replacement files atomically with mkstemp`
+12. `libld: treat indirect functions in shared objects as functions`
+13. `libld: read past padding when building .eh_frame_hdr`
+14. `libld: add -z noosabi`
 
 illumos has no static executables; Belka's static programs are what
 changes 2 to 4 make possible. Changes 5 and 6 let a boot loader
@@ -51,6 +54,12 @@ Change 10 adds Oracle Solaris's `-z type=pie`, which illumos lacks: a
 shared object naming an interpreter, marked `DF_1_PIE`, bound
 symbolically, with an executable's TLS; it makes no copy relocations,
 so its code must reach other objects' data through the GOT.
+Changes 12 to 14 are for linking against glibc: its shared objects
+define functions such as `strlen` as `STT_GNU_IFUNC`; its `crt1.o` has a
+`.eh_frame` whose padding looked like the end of the unwind information,
+which left later functions out of the search table; and its runtime
+linker refuses shared objects marked `ELFOSABI_SOLARIS`, which
+`-z noosabi` leaves unmarked.
 
 To move to a later illumos-gate, import the same paths again in one
 commit and reapply the changes above.
