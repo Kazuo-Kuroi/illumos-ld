@@ -20,6 +20,10 @@
  */
 
 /*
+ * Portions Copyright 2026 Setsuna Software L.C.
+ */
+
+/*
  *	Copyright (c) 1988 AT&T
  *	  All Rights Reserved
  *
@@ -2510,6 +2514,24 @@ ld_sym_process(Is_desc *isc, Ifl_desc *ifl, Ofl_desc *ofl)
 		Sym		*nsym = sym;
 		Cap_pair	*cpp = NULL;
 		uchar_t		ntype;
+
+		/*
+		 * Belka: to a user of a shared object, a GNU indirect function
+		 * (STT_GNU_IFUNC, the first of the OS-specific types) is an
+		 * ordinary function: the runtime linker calls its resolver.
+		 */
+		if ((etype == ET_DYN) && (osabi != ELFOSABI_SOLARIS) &&
+		    (ELF_ST_TYPE(nsym->st_info) == STT_LOOS)) {
+			Sym	*fsym;
+
+			/* The file is mapped read-only. */
+			if ((fsym = libld_malloc(sizeof (Sym))) == NULL)
+				return (S_ERROR);
+			*fsym = *nsym;
+			fsym->st_info = ELF_ST_INFO(
+			    ELF_ST_BIND(nsym->st_info), STT_FUNC);
+			nsym = fsym;
+		}
 
 		/*
 		 * Determine and validate the associated section index.
