@@ -562,13 +562,17 @@ ld_unwind_populate_hdr(Ofl_desc *ofl)
 			uint64_t    ndx = 0;
 
 			/*
-			 * Extract length in lsb format.  A zero length
-			 * indicates that this CIE is a terminator and that
-			 * processing of unwind information is complete.
+			 * Extract length in lsb format.  A zero length is
+			 * either a terminator or, as this is the output
+			 * section, padding between two input sections: glibc's
+			 * crt1.o has a .eh_frame that ends on a 4 byte
+			 * boundary.  Belka: more information may follow both.
 			 */
 			length = extract_uint(data + off, &ndx, bswap);
-			if (length == 0)
-				goto done;
+			if (length == 0) {
+				off += 4;
+				continue;
+			}
 
 			/*
 			 * Extract CIE id in lsb format.
@@ -766,7 +770,6 @@ ld_unwind_populate_hdr(Ofl_desc *ofl)
 		}
 	}
 
-done:
 	/*
 	 * Do a quicksort on the binary table. If this is a cross
 	 * link from a system with the opposite byte order, xlate
