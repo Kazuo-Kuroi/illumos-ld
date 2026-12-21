@@ -40,6 +40,7 @@ the link-editor needs. The Belka changes since are:
 12. `libld: treat indirect functions in shared objects as functions`
 13. `libld: read past padding when building .eh_frame_hdr`
 14. `libld: add -z noosabi`
+15. `libld: count unwind entries past padding, too`
 
 illumos has no static executables; Belka's static programs are what
 changes 2 to 4 make possible. Changes 5 and 6 let a boot loader
@@ -60,6 +61,8 @@ define functions such as `strlen` as `STT_GNU_IFUNC`; its `crt1.o` has a
 which left later functions out of the search table; and its runtime
 linker refuses shared objects marked `ELFOSABI_SOLARIS`, which
 `-z noosabi` leaves unmarked.
+Change 15 completes change 13: the search table is sized for what is read
+after the padding.
 
 To move to a later illumos-gate, import the same paths again in one
 commit and reapply the changes above.

@@ -394,13 +394,15 @@ ld_unwind_make_hdr(Ofl_desc *ofl)
 
 				/*
 				 * Extract length in lsb format.  A zero length
-				 * indicates that this CIE is a terminator and
-				 * that processing for unwind information is
-				 * complete.
+				 * is a terminator or padding, and more may
+				 * follow it: ld_unwind_populate_hdr() reads on,
+				 * and must find no more than is counted here.
 				 */
 				length = extract_uint(data + off, &ndx, bswap);
-				if (length == 0)
-					break;
+				if (length == 0) {
+					off += 4;
+					continue;
+				}
 
 				/*
 				 * Extract CIE id in lsb format.
