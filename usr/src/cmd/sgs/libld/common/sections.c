@@ -2963,6 +2963,16 @@ ld_strmerge_sec(Ofl_desc *ofl, Os_desc *osp)
 	mstrsec->is_flags |= FLG_IS_GNSTRMRG;
 
 	/*
+	 * Name the merged section after its output section, not after the
+	 * template.  It holds the strings of many input sections and is no
+	 * COMDAT section itself: had it kept the name of a GNU
+	 * .gnu.linkonce.r.* template, ld_place_section() would take it for a
+	 * duplicate of that group and discard it, and every reference to the
+	 * merged strings would point at whatever took its place.
+	 */
+	mstrsec->is_name = osp->os_name;
+
+	/*
 	 * Allocate a data buffer for the new input section, associate the
 	 * buffer with the string table descriptor, and fill it from the
 	 * string table.
